@@ -94,7 +94,7 @@ jobs:
           components: rustfmt
           override: true
       - run: cargo +nightly fmt -- --check
-  cargo-doc:
+  rustdoc:
     name: Generate documentation
     runs-on: ubuntu-latest
     env:
