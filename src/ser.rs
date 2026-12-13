@@ -1,4 +1,4 @@
-// Copyright (C) 2021-2022 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2021-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::fmt::Formatter;
@@ -44,9 +44,9 @@ impl From<SerdeSign> for Sign {
   #[inline]
   fn from(other: SerdeSign) -> Self {
     match other {
-      SerdeSign::Minus => Sign::Minus,
-      SerdeSign::NoSign => Sign::NoSign,
-      SerdeSign::Plus => Sign::Plus,
+      SerdeSign::Minus => Self::Minus,
+      SerdeSign::NoSign => Self::NoSign,
+      SerdeSign::Plus => Self::Plus,
     }
   }
 }
@@ -76,7 +76,7 @@ impl From<SerdeRatio> for Num {
     let numer = BigInt::from_bytes_le(sign.into(), &nbytes);
     let denom = BigInt::from_bytes_le(Sign::Plus, &dbytes);
 
-    Num(BigRational::new_raw(numer, denom))
+    Self(BigRational::new_raw(numer, denom))
   }
 }
 

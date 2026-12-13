@@ -1,11 +1,12 @@
-// Copyright (C) 2020-2022 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2020-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Tests for the [`Num`] and [`Num32`] number types.
 
 #![allow(clippy::let_unit_value, clippy::unreadable_literal)]
 
 use std::convert::TryFrom as _;
 use std::convert::TryInto as _;
-use std::i32;
 use std::ops::Neg;
 use std::str::FromStr;
 
@@ -265,12 +266,12 @@ fn num_from_small_float_str() {
 
 #[test]
 fn num_from_long_float_str() {
-  let _ = Num::from_str("207.5873333333333333").unwrap();
+  let _num = Num::from_str("207.5873333333333333").unwrap();
 }
 
 #[test]
 fn num_from_long_neg_float_str() {
-  let _ = Num::from_str("-207.5873333333333333").unwrap();
+  let _num = Num::from_str("-207.5873333333333333").unwrap();
 }
 
 #[test]
@@ -330,19 +331,19 @@ fn num_from_string_and_back() {
 #[test]
 fn num_format_padded() {
   let num = Num::new(-257, 100);
-  assert_eq!(format!("{:>8}", num), "   -2.57");
+  assert_eq!(format!("{num:>8}"), "   -2.57");
 }
 
 #[test]
 fn num_format_precision() {
   let num = Num::new(261, 100);
-  assert_eq!(format!("{:.1}", num), "2.6");
+  assert_eq!(format!("{num:.1}"), "2.6");
 }
 
 #[test]
 fn num_format_precision_round() {
   let num = Num::new(-259, 1000);
-  assert_eq!(format!("{:.2}", num), "-0.26");
+  assert_eq!(format!("{num:.2}"), "-0.26");
 }
 
 #[test]
@@ -360,13 +361,13 @@ fn num_max_precision_with_rounding() {
 #[test]
 fn num_max_custom_precision() {
   let num = Num::new(1, 3);
-  assert_eq!(format!("{:.32}", num), "0.33333333333333333333333333333333")
+  assert_eq!(format!("{num:.32}"), "0.33333333333333333333333333333333")
 }
 
 #[test]
 fn num_max_custom_precision_with_rounding() {
   let num = Num::new(2, 3);
-  assert_eq!(format!("{:.32}", num), "0.66666666666666666666666666666667")
+  assert_eq!(format!("{num:.32}"), "0.66666666666666666666666666666667")
 }
 
 #[test]
@@ -535,8 +536,8 @@ fn num_from_invalid_str() {
   let err = Num::from_str("1992.+50").unwrap_err();
   assert_eq!(err, ParseNumError::InvalidStrError("+50".to_string()));
 
-  let _ = Num::from_str("37.-4").unwrap_err();
-  let _ = Num::from_str("-44.-15").unwrap_err();
+  let _err = Num::from_str("37.-4").unwrap_err();
+  let _err = Num::from_str("-44.-15").unwrap_err();
 }
 
 fn implements_various_num_traits<T>(_num: T)

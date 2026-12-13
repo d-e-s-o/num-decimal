@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2022 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2019-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::convert::TryFrom;
@@ -132,8 +132,8 @@ impl Display for ParseNumError {
   #[inline]
   fn fmt(&self, fmt: &mut Formatter<'_>) -> FmtResult {
     match self {
-      Self::InvalidStrError(s) => write!(fmt, "{}", s),
-      Self::ParseIntError(err) => write!(fmt, "{}", err),
+      Self::InvalidStrError(s) => write!(fmt, "{s}"),
+      Self::ParseIntError(err) => write!(fmt, "{err}"),
     }
   }
 }
@@ -267,19 +267,19 @@ impl Num {
     let factor = BigInt::from(10).pow(precision);
     let value = &self.0 * &factor;
 
-    Num(round_to_even(&value).trunc() / factor)
+    Self(round_to_even(&value).trunc() / factor)
   }
 
   /// Round the given `Num` towards zero.
   #[inline]
   pub fn trunc(&self) -> Self {
-    Num(self.0.trunc())
+    Self(self.0.trunc())
   }
 
   /// Return the fractional part of the given `Num`, with division rounded towards zero.
   #[inline]
   pub fn fract(&self) -> Self {
-    Num(self.0.fract())
+    Self(self.0.fract())
   }
 
   /// Convert the given `Num` to an integer, rounding towards zero.
@@ -382,16 +382,16 @@ impl Display for Num {
 }
 
 impl From<Num32> for Num {
-  fn from(other: Num32) -> Num {
+  fn from(other: Num32) -> Self {
     let (numer, denom) = other.into();
-    Num::new(numer, denom)
+    Self::new(numer, denom)
   }
 }
 
 impl From<Num64> for Num {
-  fn from(other: Num64) -> Num {
+  fn from(other: Num64) -> Self {
     let (numer, denom) = other.into();
-    Num::new(numer, denom)
+    Self::new(numer, denom)
   }
 }
 
@@ -440,9 +440,9 @@ impl FromStr for Num {
       let denom = parse_str(s, sign)?;
       let power = BigInt::from(10).pow(s.len());
       let numer = numer * &power + denom;
-      Ok(Num(BigRational::new(numer, power)))
+      Ok(Self(BigRational::new(numer, power)))
     } else {
-      Ok(Num(BigRational::from_integer(numer)))
+      Ok(Self(BigRational::from_integer(numer)))
     }
   }
 }
@@ -623,7 +623,7 @@ impl Num32 {
   pub fn approximate(num: Num) -> Self {
     // If the number can directly be represented as a `Num32` we are
     // trivially done.
-    if let Ok(num32) = Num32::try_from(&num) {
+    if let Ok(num32) = Self::try_from(&num) {
       return num32
     }
 
@@ -632,9 +632,9 @@ impl Num32 {
     // represent (either in the positive or the negative) then the best
     // we can do is to "clamp" the value to the representable min/max.
     if integer >= BigInt::from(i32::MAX) {
-      Num32::from(i32::MAX)
+      Self::from(i32::MAX)
     } else if integer <= BigInt::from(i32::MIN) {
-      Num32::from(i32::MIN)
+      Self::from(i32::MIN)
     } else {
       // Otherwise use the continued fractions algorithm to calculate
       // the closest representable approximation.
@@ -646,8 +646,8 @@ impl Num32 {
 
   /// Approximate the provided number using the continued fractions
   /// algorithm as outlined here:
-  /// https://web.archive.org/web/20120223164926/http://mathforum.org/dr.math/faq/faq.fractions.html#decfrac
-  fn continued_fractions(num: Num, integer: BigInt) -> Result<Num32, Num32> {
+  /// <https://web.archive.org/web/20120223164926/http://mathforum.org/dr.math/faq/faq.fractions.html#decfrac>
+  fn continued_fractions(num: Num, integer: BigInt) -> Result<Self, Self> {
     let mut q = num.0;
     let mut a = integer;
     let mut n0 = 0i32;
@@ -657,18 +657,18 @@ impl Num32 {
 
     loop {
       if q.is_integer() {
-        break Ok(Num32::new(n1, d1))
+        break Ok(Self::new(n1, d1))
       }
 
       let a32 = a.to_i32();
       let n = a32
         .and_then(|n| n.checked_mul(n1))
         .and_then(|n| n.checked_add(n0))
-        .ok_or_else(|| Num32::new(n1, d1))?;
+        .ok_or_else(|| Self::new(n1, d1))?;
       let d = a32
         .and_then(|n| n.checked_mul(d1))
         .and_then(|n| n.checked_add(d0))
-        .ok_or_else(|| Num32::new(n1, d1))?;
+        .ok_or_else(|| Self::new(n1, d1))?;
 
       n0 = n1;
       d0 = d1;
