@@ -20,21 +20,21 @@ env:
 
 jobs:
   build:
-    name: Build
+    name: Build ${{ matrix.variant.name }} (${{ matrix.profile }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [dev, release]
+        variant:
+        - name: num-v02
+          args: --features=serde
+        - name: num-v04
+          args: --no-default-features --features=serde,num-v04
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
     - name: Build
-      run: |
-        # TODO: Once we bump our minimum supported Rust version to 1.56
-        #       we should use cargo's --profile option here and have
-        #       --release builds happen concurrently as part of the
-        #       job matrix.
-        cargo build --lib --tests --features=serde --verbose
-        cargo build --lib --tests --features=serde --verbose --release
-        cargo build --lib --tests --features=serde,num-v04 --no-default-features --verbose
-        cargo build --lib --tests --features=serde,num-v04 --no-default-features --verbose --release
+      run: cargo build --lib --tests --verbose --profile=${{ matrix.profile }} ${{ matrix.variant.args }}
   build-minimum:
     name: Build using minimum versions of dependencies
     runs-on: ubuntu-latest
