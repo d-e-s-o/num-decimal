@@ -2,6 +2,7 @@
 name = "num-decimal"
 version = "0.2.5"
 edition = "2018"
+rust-version = "1.58"
 authors = ["Daniel Mueller <deso@posteo.net>"]
 license = "GPL-3.0-or-later"
 homepage = "https://github.com/d-e-s-o/num-decimal"

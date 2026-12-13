@@ -47,7 +47,7 @@ jobs:
         uses: dtolnay/rust-toolchain@master
         with:
           # Please adjust README file when bumping version.
-          toolchain: 1.46.0
+          toolchain: 1.58.0
       - name: Build
         run: cargo build --features=serde,num-v04 --no-default-features --locked
   test:

@@ -1,7 +1,7 @@
 Unreleased
 ----------
 - Switched to using GitHub Actions as CI provider
-- Bumped required Rust version to `1.46`
+- Bumped required Rust version to `1.58`
 
 
 0.2.5

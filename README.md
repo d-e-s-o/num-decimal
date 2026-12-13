@@ -2,7 +2,7 @@
 [![coverage](https://codecov.io/gh/d-e-s-o/num-decimal/branch/main/graph/badge.svg)](https://codecov.io/gh/d-e-s-o/num-decimal)
 [![crates.io](https://img.shields.io/crates/v/num-decimal.svg)](https://crates.io/crates/num-decimal)
 [![Docs](https://docs.rs/num-decimal/badge.svg)](https://docs.rs/num-decimal)
-[![rustc](https://img.shields.io/badge/rustc-1.46+-blue.svg)](https://blog.rust-lang.org/2020/08/27/Rust-1.46.0.html)
+[![rustc](https://img.shields.io/badge/rustc-1.58+-blue.svg)](https://blog.rust-lang.org/2022/01/13/Rust-1.58.0.html)
 
 num-decimal
 ===========
